@@ -78,3 +78,12 @@ class PageTests(unittest.TestCase):
             expect(button).to_be_disabled()
             self.assertEqual(self.page.locator('button:disabled').count(), 1)
             self.assertEqual(self.page.evaluate("document.querySelector('body').classList.contains('theme_dark')"), theme == 'dark')
+
+    def test_retina_picture(self):
+        page = self.browser.new_page(device_scale_factor=2)
+        self.addCleanup(page.close)
+        page.goto(self.url)
+        image = page.locator('picture img')
+        image.scroll_into_view_if_needed()
+        image.evaluate('el => el.decode()')
+        self.assertIn('cards-2x.', image.evaluate('el => el.currentSrc'))
