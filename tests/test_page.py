@@ -87,3 +87,12 @@ class PageTests(unittest.TestCase):
         image.scroll_into_view_if_needed()
         image.evaluate('el => el.decode()')
         self.assertIn('cards-2x.', image.evaluate('el => el.currentSrc'))
+
+    def test_skip_to_content(self):
+        self.page.keyboard.press('Tab')
+        link = self.page.locator('a[href="#main-content"]')
+        self.assertEqual(link.count(), 1)
+        expect(link).to_be_focused()
+        expect(link).to_be_in_viewport()
+        self.page.keyboard.press('Enter')
+        expect(self.page.locator('main')).to_be_focused()
